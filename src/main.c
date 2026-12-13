@@ -16,6 +16,6 @@ int main(int argc, char **argv[]) {
         return 1;
     }
     if ( strcmp("-k", argv[1]) == 0 ) {
-        kill = TRUE
+        kill = TRUE;
     }
 }
