@@ -1,21 +1,27 @@
 #include <stdio.h>
 #include <stdbool.h>
+#include <string.h>
 
 // 1 - bad args
 
-void usage() {
-    fprintf(stderr, "");
+void usage(void) {
+    fprintf(stderr, "usage: whoport [-k] <port>\n");
 }
 
-int main(int argc, char **argv[]) {
-    bool kill = FALSE;
-    char port[16];
+int main(int argc, char **argv) {
+    bool do_kill = false;
+    const char *port = NULL;
 
-    if ( !(argc == 2 || argc == 3) ) {
-        usage;
+    if (argc == 2 && strcmp(argv[1], "-k") != 0) {
+        port = argv[1];
+    } else if (argc == 3 && strcmp(argv[1], "-k") == 0) {
+        do_kill = true;
+        port = argv[2];
+    } else {
+        usage();
         return 1;
     }
-    if ( strcmp("-k", argv[1]) == 0 ) {
-        kill = TRUE;
-    }
+
+    printf("%s%s\n", do_kill ? "kill " : "", port);
+    return 0;
 }
